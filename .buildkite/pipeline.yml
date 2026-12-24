@@ -1,0 +1,10 @@
+steps:
+  - label: ":white_check_mark: Repo structure check"
+    key: structure
+    command: |
+      for d in firmware hardware sim docs; do test -d "$d" || { echo "missing $d"; exit 1; }; done
+  - label: ":hammer: Firmware host unit tests"
+    key: fw-tests
+    depends_on: structure
+    command: |
+      if [ -f firmware/Makefile ]; then make -C firmware test; else echo "No firmware Makefile yet - skipping"; fi
